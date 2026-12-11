@@ -1,0 +1,108 @@
+{
+  "$schema": "../../../schemas/source-manifest.schema.json",
+  "id": "ad-2020-26-16",
+  "title": "Airworthiness Directives; Piper Aircraft, Inc. Airplanes",
+  "document_class": "airworthiness_directive_final_rule",
+  "binding_status": "final_rule",
+  "pilot_case": "formula-driven interim AD: image-only applicability table and factored-service-hours formula; records review by owner/pilot; reporting; no repetitive or terminating actions",
+  "identifiers": {
+    "ad_number": "2020-26-16",
+    "amendment": "39-21371",
+    "docket": "FAA-2018-1046",
+    "product_identifier": {
+      "label_in_source": "Product Identifier",
+      "value": "2018-CE-049-AD"
+    }
+  },
+  "publication": {
+    "fr_document_number": "2021-00044",
+    "citation": "86 FR 3769",
+    "start_page": 3769,
+    "end_page": 3780,
+    "publication_date": "2021-01-15"
+  },
+  "effective_date": "2021-02-16",
+  "source_artifacts": [
+    {
+      "role": "root_evidence",
+      "format": "pdf",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2021-01-15/pdf/2021-00044.pdf",
+      "url_verified": true,
+      "local_path": "source.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "http_last_modified": null,
+      "status": "pending_fetch"
+    }
+  ],
+  "cross_checks": [
+    {
+      "role": "cross_check",
+      "format": "html",
+      "url": "https://www.federalregister.gov/documents/2021/01/15/2021-00044/airworthiness-directives-piper-aircraft-inc-airplanes",
+      "url_verified": true,
+      "note": "federalregister.gov labels its rendition unofficial."
+    }
+  ],
+  "references": [
+    {
+      "relationship": "supersedes",
+      "target": "none",
+      "provenance_state": "not_applicable"
+    },
+    {
+      "relationship": "requires_in_accordance_with",
+      "target": "Piper Service Bulletin No. 1345, dated March 27, 2020",
+      "provenance_state": "outside_corpus_not_ingestible",
+      "ibr_approved": true
+    },
+    {
+      "relationship": "cites_as_context",
+      "target": "Piper SB 886 (June 8, 1988), SB 978A (Aug. 6, 1999), Service Letter 997 (May 14, 1987)",
+      "provenance_state": "outside_corpus_not_ingestible",
+      "ibr_approved": false,
+      "note": "Reviewed in the preamble, not incorporated."
+    },
+    {
+      "relationship": "proposed_superseded_by",
+      "target": "NPRM FAA-2024-2142 (89 FR 77457, Sept. 23, 2024)",
+      "provenance_state": "in_corpus_non_binding",
+      "note": "See corpus/context/nprm/FAA-2024-2142. No final rule found as of the check date."
+    },
+    {
+      "relationship": "amoc_procedure",
+      "target": "14 CFR 39.19",
+      "provenance_state": "referenced_not_in_corpus",
+      "cited_in": "(o)"
+    },
+    {
+      "relationship": "record_rules",
+      "target": "14 CFR 43.9 and 91.417",
+      "provenance_state": "partially_in_corpus",
+      "note": "Part 43 is in the corpus; 91.417 is not."
+    }
+  ],
+  "known_issues": [
+    {
+      "id": "applicability-table-image-only",
+      "description": "Table 1 to paragraph (c) (models and serial numbers) is an image only.",
+      "source": "federalregister.gov rendition"
+    },
+    {
+      "id": "formula-image-only",
+      "description": "The factored service hours formula (figure 1) and worked examples (figures 2 and 3) are images; the text describes the inputs only in words.",
+      "source": "federalregister.gov rendition"
+    }
+  ],
+  "metadata_verification": {
+    "method": "federalregister.gov API v1 document record, read through a web-fetch tool, plus the document's own front matter",
+    "checked_on": "2026-12-11"
+  },
+  "derived_artifacts": [],
+  "readiness": "unassessed",
+  "snapshot": {
+    "checked_on": "2026-12-11",
+    "monitored": false
+  }
+}

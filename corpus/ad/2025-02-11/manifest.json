@@ -1,0 +1,74 @@
+{
+  "$schema": "../../../schemas/source-manifest.schema.json",
+  "id": "ad-2025-02-11",
+  "title": "Airworthiness Directives; FS 2001 Corp, FS 2002 Corporation, FS 2003 Corporation, Piper, and Piper Aircraft, Inc. Airplanes",
+  "document_class": "airworthiness_directive_final_rule",
+  "binding_status": "final_rule",
+  "pilot_case": "one-time action whose compliance time (2, 3, 5 or 10 years) is chosen by a category table; installation prohibition",
+  "identifiers": {
+    "ad_number": "2025-02-11",
+    "amendment": "39-22944",
+    "docket": "FAA-2023-1893",
+    "product_identifier": {
+      "label_in_source": "Project Identifier",
+      "value": "AD-2023-00389-A"
+    }
+  },
+  "publication": {
+    "fr_document_number": "2025-02528",
+    "citation": "90 FR 9507",
+    "start_page": 9507,
+    "end_page": 9515,
+    "publication_date": "2025-02-13"
+  },
+  "effective_date": "2025-03-20",
+  "source_artifacts": [
+    {
+      "role": "root_evidence",
+      "format": "pdf",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-02-13/pdf/2025-02528.pdf",
+      "url_verified": true,
+      "local_path": "source.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "http_last_modified": null,
+      "status": "pending_fetch"
+    }
+  ],
+  "cross_checks": [
+    {
+      "role": "cross_check",
+      "format": "html",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2025-02-13/html/2025-02528.htm",
+      "url_verified": true,
+      "note": "Tables 1 and 2 are preformatted text in the HTML rendition, not images."
+    }
+  ],
+  "references": [
+    {
+      "relationship": "supersedes",
+      "target": "none (paragraph (b): None)",
+      "provenance_state": "not_applicable"
+    },
+    {
+      "relationship": "cites_as_guidance",
+      "target": "Piper Service Bulletin 1379B, dated May 7, 2024",
+      "provenance_state": "outside_corpus_not_ingestible",
+      "ibr_approved": false,
+      "cited_in": "Note 2 to (c)",
+      "note": "Helps decide whether a rudder post is 4130N steel; the AD does not require its use. Paragraph (j) incorporates no material by reference."
+    }
+  ],
+  "known_issues": [],
+  "metadata_verification": {
+    "method": "federalregister.gov API v1 document record, read through a web-fetch tool, plus the document's own front matter",
+    "checked_on": "2026-12-11"
+  },
+  "derived_artifacts": [],
+  "readiness": "unassessed",
+  "snapshot": {
+    "checked_on": "2026-12-11",
+    "monitored": false
+  }
+}

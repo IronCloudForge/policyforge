@@ -75,9 +75,9 @@ The pilot corpus is **14 CFR Part 43** plus **five FAA Airworthiness Directives*
 | `docs/methodology/` | Current | Domain-agnostic PolicyForge methodology |
 | `docs/aviation/` | Current | Aviation domain notes and the [pilot plan](docs/aviation/pilot-plan.md) |
 | `archive/usda-policy-2026/` | Frozen | Prior research (see below) |
-| `corpus/` | Planned | Source snapshots (PDF media sets) with a manifest per document: source URL, retrieval time, SHA-256, citation, effective date |
-| `schemas/` | Planned | Provenance and manifest schemas only, until Phase 2 derives an extraction schema from evidence |
-| `pipeline/` | Planned | Fetch, extraction and verification code |
+| [`corpus/`](corpus/README.md) | Scaffolded | Source snapshots (PDF media sets) with a manifest per document: source URL, retrieval time, SHA-256, citation, effective date, and what each document references that the corpus does not hold. PDFs pending fetch. |
+| [`schemas/`](schemas/README.md) | Draft | Provenance and manifest schemas only, until Phase 2 derives an extraction schema from evidence |
+| [`pipeline/`](pipeline/README.md) | Fetch only | Fetch, extraction and verification code; only the fetch-and-hash step exists |
 | `evaluation/` | Planned | Gold annotations and metrics for Phase 4 |
 
 ## Prior research: USDA directives (2026)
