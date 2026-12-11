@@ -20,14 +20,15 @@
       "role": "root_evidence",
       "format": "pdf",
       "url": "https://www.govinfo.gov/link/cfr/14/43?link-type=pdf&year=2026",
-      "url_verified": false,
+      "url_verified": true,
       "local_path": "source.pdf",
-      "sha256": null,
-      "bytes": null,
-      "retrieved_at": null,
-      "http_last_modified": null,
-      "status": "pending_fetch",
-      "note": "govinfo link service pinned to the 2026 edition. The same link with year=mostrecent was opened on the check date and served the 1-1-26 part 43 PDF; the pinned form was not opened. The fetch step records the final redirected URL."
+      "sha256": "91b3ca39c24e05fe8e49682b7a91598a655f571ee26bcea4089bbac195222c1b",
+      "bytes": 324489,
+      "retrieved_at": "2026-12-11T23:19:58Z",
+      "http_last_modified": "Fri, 27 Nov 2026 17:45:16 GMT",
+      "status": "fetched",
+      "note": "govinfo link service pinned to the 2026 edition. Fetched 2026-12-11; it redirected to the final_url shown, and every page header reads 14 CFR Ch. I (1-1-26 Edition).",
+      "final_url": "https://www.govinfo.gov/content/pkg/CFR-2026-title14-vol1/pdf/CFR-2026-title14-vol1-part43.pdf"
     }
   ],
   "cross_checks": [
@@ -36,7 +37,7 @@
       "format": "html",
       "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43",
       "url_verified": true,
-      "note": "eCFR describes itself as authoritative but unofficial. It is the working source for Part 43 text, pulled per date with pipeline/fetch/ecfr_pull.py into corpus/far/14-cfr-43/ecfr-<date>/. This edition stays the legal anchor; every difference is logged."
+      "note": "eCFR describes itself as authoritative but unofficial. It is the working source for Part 43 text, pulled per date with pipeline/fetch/ecfr_pull.py into corpus/far/14-cfr-43/ecfr-<date>/. This edition stays the legal anchor; every difference is logged. First pull: corpus/far/14-cfr-43/ecfr-2026-12-09/."
     }
   ],
   "references": [
@@ -73,8 +74,8 @@
   "known_issues": [
     {
       "id": "part43-pdf-shares-pages",
-      "description": "The govinfo part-level PDF is cut at page boundaries, so it carries the end of part 39 and the start of part 45. Segmenting part 43 out of it is a provenance step, not a given.",
-      "source": "observed in the fetched 1-1-26 text"
+      "description": "The govinfo part-level PDF (17 pages) is cut at page boundaries: page 1 opens with the end of part 39 and the last page carries the start of part 45. Segmenting part 43 out of it is itself a provenance step.",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
     },
     {
       "id": "part43-43.12-reserved",
@@ -83,12 +84,17 @@
     },
     {
       "id": "part43-appendix-a-amended-after-edition",
-      "description": "eCFR's version history lists Appendix A to Part 43 as substantively amended on 2026-11-23, after this edition's January 1, 2026 revision date. This edition's Appendix A is therefore not current; the amending Federal Register document is not yet identified.",
-      "source": "eCFR versioner API /versions/title-14.json?part=43, read 2026-12-11"
+      "description": "eCFR lists Appendix A to Part 43 as substantively amended on 2026-11-23, after this edition's January 1, 2026 revision date. eCFR's source note for Appendix A cites Amdt. No. 43-65, 91 FR 75447, Nov. 23, 2026, which is FR Doc 2026-23786 (Miscellaneous Technical Amendments, Docket FAA-2026-4853). This edition's Appendix A is therefore not current.",
+      "source": "eCFR versioner API /versions and /full for 2026-12-09; federalregister.gov API document record, both read 2026-12-11"
+    },
+    {
+      "id": "pdftotext-unmapped-glyphs",
+      "description": "pdftotext reports 185 unmapped ligature glyphs in this PDF. The text it extracts reads correctly in the sections checked, but character-level fidelity needs checking against the eCFR XML in Phase 0.",
+      "source": "pdftotext 25.x on the fetched source.pdf, 2026-12-11"
     }
   ],
   "metadata_verification": {
-    "method": "govinfo link service PDF and eCFR section pages read through a web-fetch tool",
+    "method": "govinfo PDF fetched with pipeline/fetch/fetch_sources.py and read with pdftotext; eCFR versioner API",
     "checked_on": "2026-12-11"
   },
   "derived_artifacts": [],

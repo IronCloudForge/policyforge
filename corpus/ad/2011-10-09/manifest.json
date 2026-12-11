@@ -29,11 +29,12 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2011-05-13/pdf/2011-10988.pdf",
       "url_verified": true,
       "local_path": "source.pdf",
-      "sha256": null,
-      "bytes": null,
-      "retrieved_at": null,
-      "http_last_modified": null,
-      "status": "pending_fetch"
+      "sha256": "cdcf75940451488e47858bd49c40615803325652ef3143d0df4178a95fe577fe",
+      "bytes": 533698,
+      "retrieved_at": "2026-12-11T23:19:56Z",
+      "http_last_modified": "Tue, 23 Sep 2025 00:42:16 GMT",
+      "status": "fetched",
+      "final_url": "https://www.govinfo.gov/content/pkg/FR-2011-05-13/pdf/2011-10988.pdf"
     }
   ],
   "cross_checks": [
@@ -62,18 +63,23 @@
   "known_issues": [
     {
       "id": "fr-page-shared-27865",
-      "description": "Page 27865 carries the end of AD 2011-10-15 (FR Doc 2011-11331) and the start of this AD.",
-      "source": "federalregister.gov page ranges"
+      "description": "Page 27865 (PDF page 1) carries the end of AD 2011-10-15 (FR Doc 2011-11331) and the start of this AD.",
+      "source": "federalregister.gov page ranges; confirmed by pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
     },
     {
       "id": "fr-page-shared-27872",
-      "description": "Page 27872 carries the end of this AD and the start of AD 2011-10-16 (Piaggio P-180), which is not in the pilot.",
-      "source": "federalregister.gov page ranges and document text"
+      "description": "Page 27872 (PDF page 8) carries the end of this AD and the start of AD 2011-10-16 (Piaggio P-180, Docket FAA-2011-0468), which is not in the pilot.",
+      "source": "federalregister.gov page ranges; confirmed by pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
     },
     {
       "id": "measurement-figures-image-only",
       "description": "Figures 1 to 5 (pin hole diameter, tang thickness and length, crack criteria) are images; their thresholds are partly stated in text and partly only in the figures.",
       "source": "govinfo HTML rendition"
+    },
+    {
+      "id": "embedded-images-observed",
+      "description": "The PDF holds embedded images on pages 6, 7 (two) and 8, which is where the measurement figures sit. Extraction of these figures needs the layout or vision step, not text extraction.",
+      "source": "pdfimages -list on the fetched source.pdf, 2026-12-11"
     }
   ],
   "notes": [

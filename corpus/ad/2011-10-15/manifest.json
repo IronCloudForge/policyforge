@@ -29,11 +29,12 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2011-05-13/pdf/2011-11331.pdf",
       "url_verified": true,
       "local_path": "source.pdf",
-      "sha256": null,
-      "bytes": null,
-      "retrieved_at": null,
-      "http_last_modified": null,
-      "status": "pending_fetch"
+      "sha256": "7eda645e4253b71e0363d748bfd0bc68750dbe2af4815172dc73f63cc05d2cfb",
+      "bytes": 161230,
+      "retrieved_at": "2026-12-11T23:19:57Z",
+      "http_last_modified": "Tue, 23 Sep 2025 00:42:16 GMT",
+      "status": "fetched",
+      "final_url": "https://www.govinfo.gov/content/pkg/FR-2011-05-13/pdf/2011-11331.pdf"
     }
   ],
   "cross_checks": [
@@ -74,8 +75,13 @@
   "known_issues": [
     {
       "id": "fr-page-shared-27865",
-      "description": "Page 27865 carries the end of this AD and the start of AD 2011-10-09 (FR Doc 2011-10988). Each govinfo per-document PDF includes the whole shared page, so segmenting the AD out of its PDF is itself a provenance step.",
-      "source": "federalregister.gov page ranges"
+      "description": "Page 27865 (PDF page 3) carries the end of this AD and the start of AD 2011-10-09 (Docket FAA-2010-1101, FR Doc 2011-10988). Each govinfo per-document PDF includes the whole shared page, so segmenting the AD out of its PDF is itself a provenance step.",
+      "source": "federalregister.gov page ranges; confirmed by pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
+    },
+    {
+      "id": "fr-page-shared-27863",
+      "description": "Page 27863 (PDF page 1) opens with the end of FR Doc 2011-11267, an earlier AD that is not in the pilot.",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
     }
   ],
   "metadata_verification": {

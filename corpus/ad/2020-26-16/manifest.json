@@ -29,11 +29,12 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2021-01-15/pdf/2021-00044.pdf",
       "url_verified": true,
       "local_path": "source.pdf",
-      "sha256": null,
-      "bytes": null,
-      "retrieved_at": null,
-      "http_last_modified": null,
-      "status": "pending_fetch"
+      "sha256": "2778f0dab8f2663899b040c976305976be2c770b05c6a0b29c2259d9110349a1",
+      "bytes": 676794,
+      "retrieved_at": "2026-12-11T23:19:57Z",
+      "http_last_modified": "Mon, 22 Sep 2025 19:15:37 GMT",
+      "status": "fetched",
+      "final_url": "https://www.govinfo.gov/content/pkg/FR-2021-01-15/pdf/2021-00044.pdf"
     }
   ],
   "cross_checks": [
@@ -93,6 +94,21 @@
       "id": "formula-image-only",
       "description": "The factored service hours formula (figure 1) and worked examples (figures 2 and 3) are images; the text describes the inputs only in words.",
       "source": "federalregister.gov rendition"
+    },
+    {
+      "id": "fr-page-shared-3769",
+      "description": "Page 3769 (PDF page 1) opens with the end of FR Doc 2021-00925, a document from another agency.",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
+    },
+    {
+      "id": "fr-page-shared-3780",
+      "description": "Page 3780 (PDF page 12) carries the end of this AD and the start of the next FAA document (Docket FAA-2020-0887), which is not in the pilot.",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
+    },
+    {
+      "id": "embedded-images-observed",
+      "description": "The PDF holds embedded images on pages 7, 8 (two), 9 and 11, matching the image-only applicability table, formula and worked examples.",
+      "source": "pdfimages -list on the fetched source.pdf, 2026-12-11"
     }
   ],
   "metadata_verification": {

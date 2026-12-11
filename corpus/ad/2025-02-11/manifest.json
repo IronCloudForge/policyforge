@@ -29,11 +29,12 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2025-02-13/pdf/2025-02528.pdf",
       "url_verified": true,
       "local_path": "source.pdf",
-      "sha256": null,
-      "bytes": null,
-      "retrieved_at": null,
-      "http_last_modified": null,
-      "status": "pending_fetch"
+      "sha256": "b7ad41d210a4f34ecfcfab4a194eaaf27a0e2cb7fd039a0dcf5bf18a1f20f440",
+      "bytes": 297605,
+      "retrieved_at": "2026-12-11T23:19:57Z",
+      "http_last_modified": "Tue, 23 Sep 2025 02:11:30 GMT",
+      "status": "fetched",
+      "final_url": "https://www.govinfo.gov/content/pkg/FR-2025-02-13/pdf/2025-02528.pdf"
     }
   ],
   "cross_checks": [
@@ -60,7 +61,23 @@
       "note": "Helps decide whether a rudder post is 4130N steel; the AD does not require its use. Paragraph (j) incorporates no material by reference."
     }
   ],
-  "known_issues": [],
+  "known_issues": [
+    {
+      "id": "fr-page-shared-9507",
+      "description": "Page 9507 (PDF page 1) carries the Rules and Regulations section front matter and the end of FR Doc 2025-02666, a Bureau of Indian Affairs document.",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
+    },
+    {
+      "id": "fr-page-shared-9515",
+      "description": "Page 9515 (PDF page 9) carries the end of this AD and text of the following document, which is not in the pilot.",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
+    },
+    {
+      "id": "tables-are-text",
+      "description": "No embedded images were found, so the applicability and inspection tables are text in the PDF and can be read without the vision step. Their layout still has to be recovered.",
+      "source": "pdfimages -list on the fetched source.pdf, 2026-12-11"
+    }
+  ],
   "metadata_verification": {
     "method": "federalregister.gov API v1 document record, read through a web-fetch tool, plus the document's own front matter",
     "checked_on": "2026-12-11"

@@ -30,16 +30,15 @@ The unit is the **published document**, not the AD. An AD and its Federal Regist
 
 ## Root evidence and its status
 
-For ADs, root evidence is the Federal Register final-rule PDF on govinfo; HTML and XML renditions are cross-checks. For Part 43, the working source is the eCFR, pulled as point-in-time XML with `pipeline/fetch/ecfr_pull.py`, and the annual CFR PDF on govinfo is the legal anchor it is checked against. The two already differ: eCFR lists Appendix A to Part 43 as amended on 2026-11-23, after the annual edition's January 1 revision date.
+For ADs, root evidence is the Federal Register final-rule PDF on govinfo; HTML and XML renditions are cross-checks. For Part 43, the working source is the eCFR, pulled as point-in-time XML with `pipeline/fetch/ecfr_pull.py`, and the annual CFR PDF on govinfo is the legal anchor it is checked against. The two already differ: Appendix A to Part 43 was amended on 2026-11-23 by Amdt. No. 43-65 (FR Doc 2026-23786, a technical amendment), after the annual edition's January 1 revision date.
 
-**As of 2026-12-11 the PDFs are not yet committed.** Identifiers, citations, page ranges, effective dates and PDF URLs were checked against the federalregister.gov API and the documents themselves, but the environment that built this scaffold could not download from govinfo.gov, so every `sha256`, `bytes` and `retrieved_at` is still `null` with `status: pending_fetch`. Run:
+**First live fetch: 2026-12-11.** All seven PDFs were downloaded from govinfo with `pipeline/fetch/fetch_sources.py`, and the first eCFR pull of Part 43 is in `far/14-cfr-43/ecfr-2026-12-09/`. Each manifest records the SHA-256, size, final URL and retrieval time, and its `known_issues` now record what was seen in the files themselves: which pages are shared with neighbouring documents, which pages hold images, and text-extraction warnings. To check the committed bytes against their manifests:
 
 ```sh
-python3 pipeline/fetch/fetch_sources.py           # downloads, hashes, updates manifests
-python3 pipeline/fetch/fetch_sources.py --verify  # re-hashes committed PDFs
+python3 pipeline/fetch/fetch_sources.py --verify  # re-hashes every fetched artifact
 ```
 
-The PDFs are committed to the repository once fetched. They are public domain, small (a few hundred KB each), and the method treats the exact PDF bytes as evidence, so a URL alone is not enough.
+The PDFs are committed to the repository. They are public domain, small (a few hundred KB each), and the method treats the exact PDF bytes as evidence, so a URL alone is not enough.
 
 ## What the corpus deliberately does not contain
 
