@@ -19,7 +19,7 @@ The goal is not:
 
 The goal is:
 
-> **Recover materially distinct normative propositions from USDA policy while preserving the actor, normative force, action, object, scope, conditions, exceptions, temporal constraints, hedging, inherited context, and provenance that Phase 1 demonstrated are necessary.**
+> **Recover materially distinct normative propositions from the corpus while preserving the actor, normative force, action, object, scope, conditions, exceptions, temporal constraints, hedging, inherited context, and provenance that Phase 1 demonstrated are necessary.**
 
 ---
 
@@ -202,7 +202,7 @@ Segmentation should consider changes in:
 Example:
 
 ```text
-The CIO shall approve the plan and agencies shall implement it within 30 days.
+The Program Director shall approve the plan and program offices shall implement it within 30 days.
 ```
 
 This likely contains at least two propositions because the actors and actions differ.
@@ -283,7 +283,7 @@ Candidate inherited elements:
 Example:
 
 ```text
-Agency Heads shall:
+Program Managers shall:
 a. Establish controls.
 b. Review those controls annually.
 ```
@@ -304,7 +304,7 @@ No inheritance should be inferred merely because blocks are adjacent.
 
 Resolve references such as:
 
-- the Agency;
+- the Office;
 - the Department;
 - such systems;
 - these requirements;
@@ -370,7 +370,7 @@ Where the exception is cross-referenced, preserve the reference rather than inve
 Determine applicability such as:
 
 - enterprise-wide;
-- agency-specific;
+- organization-specific;
 - system-specific;
 - population-specific;
 - lifecycle-specific;

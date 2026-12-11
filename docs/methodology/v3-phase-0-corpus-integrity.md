@@ -103,16 +103,16 @@ The governing gate is:
 
 ## 3. Corpus Baseline
 
-Policy Forge currently operates on a frozen USDA policy snapshot captured **2026-08-16**.
+Policy Forge operates on a frozen, dated snapshot of the source corpus. The snapshot date must be recorded with the corpus.
 
-Current working inventory is approximately:
+The working inventory should report:
 
-- 330 plain-text policy artifacts;
-- 313 original PDF source documents;
-- ~12 MB of text;
-- ~2.8 million tokens.
+- the number of derived (HTML or structured) artifacts;
+- the number of original PDF source documents;
+- total text volume;
+- approximate token count.
 
-These figures are working project context and must be independently recomputed before being presented as verified corpus statistics.
+These figures must be computed with project tooling before being presented as verified corpus statistics.
 
 The mismatch between text artifacts and source PDFs is itself a Phase 0 provenance task.
 
@@ -147,19 +147,19 @@ Example:
 
 ```json
 {
-  "policy_id": "DR-XXXX-XXX",
+  "policy_id": "DOC-XXXX",
   "source_artifacts": [
     {
-      "path": "policy-source/DR-XXXX-XXX.pdf",
+      "path": "source/DOC-XXXX.pdf",
       "sha256": "<hash>",
       "source_type": "pdf"
     }
   ],
   "derived_artifacts": [
     {
-      "path": "policy-text/DR-XXXX-XXX.txt",
+      "path": "derived/DOC-XXXX.html",
       "sha256": "<hash>",
-      "extraction_method": "pdftotext",
+      "extraction_method": "vlm-layout-to-html",
       "extraction_version": "<version>",
       "transformations": [
         "newline_normalization"
@@ -302,13 +302,13 @@ Recommended approach:
 
 **Question:** Do source boundaries survive extraction without changing meaning?
 
-The known form-feed defect is the archetypal case.
+A page-transition defect found in earlier research is the archetypal case.
 
 A page-transition character preceding an enumerator caused structural matching to fail and could silently absorb a new statement into the preceding block.
 
 Phase 0 should therefore test for:
 
-- form-feed interactions;
+- page-transition character interactions;
 - page-boundary line joining;
 - header/footer contamination;
 - split enumerators;
@@ -318,7 +318,7 @@ Phase 0 should therefore test for:
 - sentence fragmentation;
 - column interleaving.
 
-The historical prevalence of the form-feed defect should be recomputed with project verification tooling before formal publication.
+The prevalence of any page-transition defect in a corpus should be computed with project verification tooling before formal publication.
 
 The acceptance requirement for the remediated analysis population is not a percentage.
 
@@ -332,7 +332,7 @@ It is:
 
 **Question:** Did extraction preserve or allow recovery of the structural divisions that actually exist in the source?
 
-Do not measure documents against a preconceived USDA template.
+Do not measure documents against a preconceived document template.
 
 Policy Forge already knows that not all documents use expected headings such as "Policy" or "Roles and Responsibilities."
 
@@ -384,7 +384,7 @@ Example structural representation:
 ```json
 {
   "block_id": "b-102",
-  "text": "Agency Heads shall:",
+  "text": "Program Managers shall:",
   "children": [
     {"block_id": "b-103", "enumerator": "a.", "text": "Establish controls."},
     {"block_id": "b-104", "enumerator": "b.", "text": "Review those controls annually."}
@@ -484,7 +484,7 @@ Record where available:
 
 `doc_type` must remain provenance metadata.
 
-Do not infer semantic content hierarchy from labels such as DR, DM, SM, or DN.
+Do not infer semantic content hierarchy from issuer-assigned series labels or document codes.
 
 ---
 
@@ -494,7 +494,7 @@ Phase 0 should preserve citations and reference strings exactly enough for later
 
 Examples:
 
-- DR/DM references;
+- references to other documents from the same issuer;
 - statutory citations;
 - CFR references;
 - executive orders;
@@ -605,4 +605,4 @@ Only then should formal numeric thresholds be proposed.
 
 Phase 1 asks:
 
-> **How does USDA actually use language and structure to express policy meaning?**
+> **How does the corpus actually use language and structure to express policy meaning?**
