@@ -17,7 +17,7 @@ It is intentionally separated from v3.
 
 v3 asks:
 
-> **What does USDA policy say, how is it expressed, and can we extract it reliably?**
+> **What does the corpus say, how is it expressed, and can we extract it reliably?**
 
 v4 asks:
 
@@ -79,7 +79,7 @@ Every consequential v4 finding must be framed as:
 Policy Forge does not decide that:
 
 - a policy is obsolete;
-- a directive should be deleted;
+- a document should be withdrawn;
 - two policies should be merged;
 - an organization should lose authority;
 - a responsibility should move.
@@ -143,7 +143,7 @@ Not:
 
 Once actor relations are validated, v4 may support questions such as:
 
-- Which responsibilities are assigned to the CIO?
+- Which responsibilities are assigned to the Program Director?
 - Where do multiple offices appear to own similar outcomes?
 - Which responsibilities reference organizations that no longer exist?
 - How have responsibilities changed over time?
@@ -278,6 +278,6 @@ It is the ability to move from:
 
 toward:
 
-> **"What does USDA require, who is responsible, under what conditions, where did that requirement come from, how has it changed, what other policy says something similar, and what evidence supports that answer?"**
+> **"What does the corpus require, who is responsible, under what conditions, where did that requirement come from, how has it changed, what other policy says something similar, and what evidence supports that answer?"**
 
 That capability is only defensible if v3 establishes a trustworthy evidence and extraction foundation first.

@@ -8,7 +8,7 @@ This directory set defines the current Policy Forge analytical methodology.
    Establish source lineage, characterize meaning-bearing extraction defects, and define the analysis-ready population.
 
 2. [`v3-phase-1-corpus-linguistic-deontic-analysis.md`](v3-phase-1-corpus-linguistic-deontic-analysis.md)  
-   Empirically characterize how USDA uses language and structure to express normative meaning and benchmark candidate prior-art methods.
+   Empirically characterize how the corpus uses language and structure to express normative meaning and benchmark candidate prior-art methods.
 
 3. [`v3-phase-2-policy-representation-discovery.md`](v3-phase-2-policy-representation-discovery.md)  
    Derive the minimum defensible machine-readable policy representation from observed corpus phenomena.
@@ -39,4 +39,4 @@ This directory set defines the current Policy Forge analytical methodology.
 - Hedging, prohibition, conditions, exceptions, temporal constraints, and inherited context can be material policy meaning.
 - False negatives are a first-order risk.
 - Every consequential cross-corpus finding is pre-decisional and requires policy-owner review.
-- The repository represents a frozen research snapshot captured 2026-08-16 and is not an authoritative live source of USDA policy.
+- Every corpus this method is applied to is a dated research snapshot, not an authoritative live source of the documents it contains.

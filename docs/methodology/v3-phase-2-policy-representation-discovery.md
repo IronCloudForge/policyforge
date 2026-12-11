@@ -3,7 +3,7 @@
 **Status:** Current methodology  
 **Scope:** v3  
 **Prerequisite:** Phase 1 linguistic/deontic profile  
-**Purpose:** Derive the minimum defensible machine-readable representation needed to preserve USDA policy meaning.
+**Purpose:** Derive the minimum defensible machine-readable representation needed to preserve the corpus's policy meaning.
 
 > **The schema is an output of corpus analysis, not an input assumption.**
 
@@ -99,7 +99,7 @@ Policy Forge should maintain conceptual separation between:
 
 ### Layer A — Source Evidence
 
-What USDA actually wrote.
+What the source actually says.
 
 ### Layer B — Structural Context
 
@@ -252,8 +252,8 @@ Potential fields:
 
 Scope may refer to:
 
-- agency;
-- mission area;
+- organization;
+- organizational unit;
 - employee population;
 - contractor population;
 - system class;
@@ -373,7 +373,7 @@ Phase 2 must define when one source unit becomes multiple proposition records.
 Example:
 
 ```text
-Agency Heads shall establish controls and review them annually.
+Program Managers shall establish controls and review them annually.
 ```
 
 Possible representations:
@@ -403,7 +403,7 @@ Inherited context must be explicit.
 Example source:
 
 ```text
-Agency Heads shall:
+Program Managers shall:
 a. Establish controls.
 b. Review those controls annually.
 ```
@@ -413,7 +413,7 @@ Possible representation:
 ```json
 {
   "source_text": "Review those controls annually.",
-  "actor": "Agency Heads",
+  "actor": "Program Managers",
   "actor_inherited_from": "block-100",
   "modal_surface": "shall",
   "modal_inherited_from": "block-100",
@@ -432,17 +432,17 @@ The design principle is not.
 The project should avoid a simplistic field such as:
 
 ```json
-"responsible_party": "CIO"
+"responsible_party": "Program Director"
 ```
 
 when source language may distinguish:
 
-- CIO owns;
-- CIO approves;
-- CIO oversees;
-- CIO receives reports;
-- CIO delegates;
-- CIO coordinates.
+- Program Director owns;
+- Program Director approves;
+- Program Director oversees;
+- Program Director receives reports;
+- Program Director delegates;
+- Program Director coordinates.
 
 Phase 2 should derive a relation model from Phase 1 evidence.
 
@@ -619,4 +619,4 @@ Proceed to Phase 3 when:
 
 Phase 3 asks:
 
-> **How do we reliably populate the Phase 2 representation from USDA policy while preserving structure, context, and provenance?**
+> **How do we reliably populate the Phase 2 representation from the corpus while preserving structure, context, and provenance?**

@@ -3,9 +3,9 @@
 **Status:** Current methodology  
 **Scope:** v3  
 **Prerequisite:** Phase 0 corpus-integrity population defined  
-**Purpose:** Empirically characterize how USDA policy language and document structure express normative meaning.
+**Purpose:** Empirically characterize how a corpus's policy language and document structure express normative meaning.
 
-> **Policy Forge must understand how USDA writes policy before it attempts corpus-wide policy extraction.**
+> **Policy Forge must understand how an issuing authority writes policy before it attempts corpus-wide policy extraction.**
 
 ---
 
@@ -17,7 +17,7 @@ Its objective is not to extract all obligations.
 
 Its objective is to answer:
 
-> **How does USDA actually use language and structure to encode obligation, responsibility, authority, permission, prohibition, discretion, conditions, exceptions, scope, temporal requirements, and related policy meaning?**
+> **How does the issuing authority actually use language and structure to encode obligation, responsibility, authority, permission, prohibition, discretion, conditions, exceptions, scope, temporal requirements, and related policy meaning?**
 
 The phase must characterize the corpus empirically rather than assuming that generic regulatory, legal, contract, or requirements-engineering language models apply cleanly.
 
@@ -31,17 +31,17 @@ It is trying to determine:
 
 - which existing linguistic and regulatory-NLP assumptions hold;
 - which fail;
-- which work only for certain USDA document classes;
-- what USDA-specific methods are necessary to close the remaining gaps.
+- which work only for certain document classes in the corpus;
+- what corpus-specific methods are necessary to close the remaining gaps.
 
 This produces a two-part Phase 1:
 
-1. **USDA corpus linguistic characterization**
-2. **benchmarking of candidate existing methods and assumptions against USDA**
+1. **corpus linguistic characterization**
+2. **benchmarking of candidate existing methods and assumptions against the corpus**
 
 The governing loop is:
 
-> **Prior art → candidate assumptions/methods → USDA corpus measurement → success/failure analysis → representation requirements**
+> **Prior art → candidate assumptions/methods → corpus measurement → success/failure analysis → representation requirements**
 
 ---
 
@@ -58,7 +58,7 @@ Phase 1 may characterize patterns such as:
 Phase 1 must not yet make consequential cross-corpus policy claims such as:
 
 - two requirements are redundant;
-- one directive supersedes another semantically;
+- one document supersedes another semantically;
 - an obligation is obsolete;
 - a responsibility has migrated to another organization.
 
@@ -82,7 +82,7 @@ When results vary materially by stratum, corpus-wide averages must not hide that
 Potential strata include:
 
 - era;
-- directive/manual/source type;
+- document/source type;
 - issuing office;
 - policy series;
 - born-digital vs. OCR;
@@ -97,7 +97,7 @@ Potential strata include:
 
 ### 5.1 Statistical and Lexical Profile
 
-Measure the basic shape of USDA policy language.
+Measure the basic shape of the corpus's policy language.
 
 Candidate metrics include:
 
@@ -157,7 +157,7 @@ The useful question is:
 
 ### 5.3 Vocabulary, Terminology, and Diachronic Drift
 
-USDA policy spans decades.
+A policy corpus can span decades.
 
 Phase 1 should measure:
 
@@ -210,7 +210,7 @@ Clusters are not evidence of redundancy.
 
 ### 5.5 Style and Rhetorical Form
 
-Characterize common USDA drafting patterns.
+Characterize the issuing authority's common drafting patterns.
 
 Analyze:
 
@@ -230,13 +230,13 @@ Analyze:
 - fragmented list language;
 - tables used as normative carriers.
 
-The output should be a catalog of observed USDA policy-writing patterns.
+The output should be a catalog of observed policy-writing patterns in the corpus.
 
 ---
 
 ## 6. Deontic Analysis
 
-Deontic analysis asks how USDA expresses normative force.
+Deontic analysis asks how the corpus expresses normative force.
 
 Candidate concepts include:
 
@@ -299,8 +299,8 @@ Search for constructions that assign responsibility or obligation without conven
 Examples:
 
 - "Responsibility for X rests with Y."
-- "The CIO is responsible for X."
-- "Agency Heads have responsibility for X."
+- "The Program Director is responsible for X."
+- "Program Managers have responsibility for X."
 - "Oversight of X is assigned to Y."
 
 These constructions are critical because modal-only extraction can miss them entirely.
@@ -342,7 +342,7 @@ Do not assume hedging always weakens an obligation.
 
 Example:
 
-> "Agencies shall, where applicable, document..."
+> "Program offices shall, where applicable, document..."
 
 The mandatory force may remain strong while applicability is conditional.
 
@@ -447,7 +447,7 @@ Study:
 Example:
 
 ```text
-Agency Heads shall:
+Program Managers shall:
 a. Establish controls.
 b. Review those controls annually.
 c. Report deficiencies.
@@ -455,7 +455,7 @@ c. Report deficiencies.
 
 Possible inherited elements:
 
-- actor = Agency Heads;
+- actor = Program Managers;
 - modality = shall;
 - scope = section context.
 
@@ -472,7 +472,7 @@ Phase 1 should quantify and classify such patterns before Phase 3 implements inh
 Analyze references such as:
 
 - the Department;
-- the Agency;
+- the Office;
 - the responsible official;
 - such systems;
 - these requirements;
@@ -501,15 +501,14 @@ Candidate classes:
 - named person;
 - role;
 - office;
-- agency;
-- mission area;
+- subordinate organization;
 - organizational component;
 - board/committee;
 - system;
 - program;
 - statute;
 - regulation;
-- directive/manual;
+- internal policy instrument;
 - executive order;
 - OMB memorandum;
 - NIST publication;
@@ -525,7 +524,7 @@ It does not determine responsibility.
 
 This analysis is a core Policy Forge priority.
 
-The goal is to characterize how USDA connects actors to normative roles.
+The goal is to characterize how the corpus connects actors to normative roles.
 
 Candidate relations include:
 
@@ -613,7 +612,7 @@ Phase 1 should characterize how meaning depends on references.
 Classify reference signals such as:
 
 - internal section references;
-- another DR/DM;
+- another document from the same issuer;
 - external statute;
 - regulation;
 - OMB memorandum;
@@ -679,7 +678,7 @@ For every candidate method, measure:
 
 - what task it claims to solve;
 - what assumptions it makes;
-- performance on representative USDA strata;
+- performance on representative corpus strata;
 - common false positives;
 - common false negatives;
 - whether errors are policy-material;
@@ -693,11 +692,11 @@ It should build custom methods only where evidence shows a gap.
 
 ## 20. Outputs
 
-### 20.1 USDA Policy-Language Profile
+### 20.1 Corpus Policy-Language Profile
 
 Recommended path:
 
-`reports/v3-phase-1-usda-policy-language-profile.md`
+`reports/v3-phase-1-corpus-policy-language-profile.md`
 
 Contents:
 
@@ -742,7 +741,7 @@ This report documents which existing methods work, fail, or require adaptation.
 
 ## 21. Phase 1 Acceptance Criterion
 
-Phase 1 is successful when Policy Forge can explain, with empirical support, how USDA expresses normative meaning well enough to design an extraction representation without relying on simplistic assumptions.
+Phase 1 is successful when Policy Forge can explain, with empirical support, how the corpus expresses normative meaning well enough to design an extraction representation without relying on simplistic assumptions.
 
 At minimum, the analysis must account for:
 
@@ -793,4 +792,4 @@ Proceed to Phase 2 when:
 
 Phase 2 asks:
 
-> **What semantic representation is required to preserve USDA policy meaning discovered in Phase 1?**
+> **What semantic representation is required to preserve the corpus's policy meaning discovered in Phase 1?**
