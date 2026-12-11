@@ -19,6 +19,14 @@ This directory set defines the current Policy Forge analytical methodology.
 5. [`v3-phase-4-validation.md`](v3-phase-4-validation.md)  
    Validate obligation recall, precision, actor relations, semantic fidelity, inherited context, and source provenance.
 
+## Supporting Specifications
+
+- [`ssti-structural-standoff-token-index.md`](ssti-structural-standoff-token-index.md)  
+  Draft schema for a lossless positional token index that every annotation layer attaches to, with the dual-encoding acceptance test.
+
+- [`failure-mode-catalog.md`](failure-mode-catalog.md)  
+  Living catalog of the ways extraction and measurement silently go wrong, each with a guard. Corpus-specific instances go in the Phase 0 defect registry.
+
 ## v4 — Deferred Semantic Policy Intelligence
 
 6. [`v4-semantic-policy-intelligence-overview.md`](v4-semantic-policy-intelligence-overview.md)  
