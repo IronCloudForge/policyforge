@@ -8,7 +8,7 @@ fetch (root-evidence PDF, hashed)  →  layout / VLM extraction  →  HTML (stru
 
 | Stage | Folder | Status |
 | --- | --- | --- |
-| Fetch and hash root evidence | [`fetch/`](fetch/) | Working: `fetch_sources.py` (standard library only) |
+| Fetch and hash root evidence | [`fetch/`](fetch/) | Working: `fetch_sources.py` for govinfo PDFs, `ecfr_pull.py` for eCFR point-in-time XML (standard library only) |
 | Segment shared Federal Register pages into one document per AD | `segment/` | Planned, Phase 0 |
 | Spatially-aware extraction to HTML | `extract/` | Planned, Phase 0; must recover image-only tables, formulas and figures |
 | HTML to JSON | `structure/` | Planned; JSON shape waits for Phase 2 evidence |
@@ -24,4 +24,21 @@ python3 pipeline/fetch/fetch_sources.py             # download pending PDFs, has
 python3 pipeline/fetch/fetch_sources.py --verify    # re-hash committed PDFs against their manifests
 ```
 
-It fetches only `https` URLs on govinfo.gov, rejects any response that is not a PDF, and never overwrites an artifact already marked `fetched`. To refetch on purpose, reset that artifact's `status` to `pending_fetch` and commit the change with a reason.
+`--verify` also re-hashes eCFR pulls. It fetches only `https` URLs on govinfo.gov, rejects any response that is not a PDF, and never overwrites an artifact already marked `fetched`. To refetch on purpose, reset that artifact's `status` to `pending_fetch` and commit the change with a reason.
+
+## ecfr_pull.py
+
+Pulls one CFR part from the [eCFR versioner API](https://www.ecfr.gov/reader-aids/ecfr-developer-resources) as it stood on one date, and records the provenance of every response.
+
+```sh
+python3 pipeline/fetch/ecfr_pull.py --title 14 --part 43 --dry-run        # show the date and the requests
+python3 pipeline/fetch/ecfr_pull.py --title 14 --part 43                  # pin to eCFR's up_to_date_as_of
+python3 pipeline/fetch/ecfr_pull.py --title 14 --part 43 --date 2026-11-23
+```
+
+It writes `corpus/far/14-cfr-43/ecfr-<date>/` with the part's full XML (`/full/{date}/title-14.xml?part=43`), its amendment history up to that date (`/versions`), its place in the title (`/ancestry`), eCFR's currency dates at pull time (`/titles.json`) and a `manifest.json` holding each request URL, SHA-256, size and retrieval time.
+
+* **Always pinned.** The date defaults to the title's `up_to_date_as_of`, never "today", and a date after it is refused, because eCFR only claims to be current to that date.
+* **Never overwritten.** An existing snapshot folder is left alone unless `--force` is given. A new date is a new folder, so pulls accumulate as a history.
+* **Unofficial.** eCFR calls itself authoritative but unofficial. It is the working source for FAR text; the annual CFR edition in `corpus/far/14-cfr-43/cfr-2026/` stays the legal anchor, and Phase 0 logs every difference between them.
+* **Bytes may not repeat.** Two pulls of the same date are not guaranteed to be byte-identical, so the hash identifies a pull, not the regulation.
