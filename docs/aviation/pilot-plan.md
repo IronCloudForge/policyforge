@@ -9,7 +9,9 @@ The pilot exists to measure how these documents fail under the PolicyForge metho
 
 eCFR states it is "authoritative but unofficial" and "not an official legal edition of the CFR" (Part 43 page, up to date as of 10/22/2026). The official edition is the annual CFR on govinfo, which can lag recent amendments. Recommendation: govinfo annual CFR PDF as root evidence (fits PDF-native), with an eCFR point-in-time XML snapshot as a structural cross-check and currency signal, and every difference between them logged. For ADs, the Federal Register final-rule PDF on govinfo is root evidence; FR XML is a cross-check.
 
-The scaffold adopts this recommendation: Part 43 comes from the 1-1-26 annual edition (revised as of January 1, 2026). It can be reversed before any extraction runs.
+Decision (2026-12-11): the eCFR is the working source for FAR text, pulled through the versioner API and pinned to an explicit point-in-time date with a hash per pull (`pipeline/fetch/ecfr_pull.py`). The 1-1-26 annual edition on govinfo stays the legal anchor. The gap between them is real and immediate: eCFR's version history lists Appendix A to Part 43, one of the pilot's focus areas, as amended on 2026-11-23.
+
+This changes the pipeline for Part 43 only. eCFR XML is born-digital structure, so Part 43 enters as XML rather than through VLM extraction from PDF, and the annual PDF becomes the Phase 0 test of whether the PDF path recovers the same structure. ADs stay PDF-native.
 
 ### Part 43 focus
 

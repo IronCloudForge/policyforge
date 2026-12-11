@@ -6,7 +6,8 @@ Every document here is a U.S. Government work and a **point-in-time research sna
 
 ```text
 corpus/
-  far/14-cfr-43/cfr-2026/          14 CFR Part 43, annual edition revised as of January 1, 2026
+  far/14-cfr-43/cfr-2026/          14 CFR Part 43, annual edition revised as of January 1, 2026 (legal anchor)
+  far/14-cfr-43/ecfr-<date>/       eCFR point-in-time pulls of Part 43 (working source), one folder per date
   ad/<AD number>/                  one folder per AD (final rule as published in the Federal Register)
   context/nprm/<docket>/           proposed rules: context only, never a source of obligations
 ```
@@ -29,7 +30,7 @@ The unit is the **published document**, not the AD. An AD and its Federal Regist
 
 ## Root evidence and its status
 
-Root evidence is the govinfo PDF: the annual CFR part PDF for Part 43, and the Federal Register final-rule PDF for each AD. HTML and XML renditions (govinfo, federalregister.gov, eCFR) are cross-checks only.
+For ADs, root evidence is the Federal Register final-rule PDF on govinfo; HTML and XML renditions are cross-checks. For Part 43, the working source is the eCFR, pulled as point-in-time XML with `pipeline/fetch/ecfr_pull.py`, and the annual CFR PDF on govinfo is the legal anchor it is checked against. The two already differ: eCFR lists Appendix A to Part 43 as amended on 2026-11-23, after the annual edition's January 1 revision date.
 
 **As of 2026-12-11 the PDFs are not yet committed.** Identifiers, citations, page ranges, effective dates and PDF URLs were checked against the federalregister.gov API and the documents themselves, but the environment that built this scaffold could not download from govinfo.gov, so every `sha256`, `bytes` and `retrieved_at` is still `null` with `status: pending_fetch`. Run:
 

@@ -66,10 +66,10 @@ def main():
         data = json.loads(mpath.read_text(encoding="utf-8"))
         changed = False
         for art in data.get("source_artifacts", []):
-            if art.get("role") != "root_evidence":
-                continue
             local = mpath.parent / art["local_path"]
             rel = local.relative_to(REPO)
+            if not args.verify and art.get("role") != "root_evidence":
+                continue  # eCFR pulls are made by ecfr_pull.py; --verify checks them too
             if args.verify:
                 if art.get("status") != "fetched":
                     print(f"PENDING  {rel}")

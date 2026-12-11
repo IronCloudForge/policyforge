@@ -36,7 +36,7 @@
       "format": "html",
       "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43",
       "url_verified": true,
-      "note": "eCFR describes itself as authoritative but unofficial. Use a point-in-time XML snapshot for structure and currency; log every difference from the annual edition."
+      "note": "eCFR describes itself as authoritative but unofficial. It is the working source for Part 43 text, pulled per date with pipeline/fetch/ecfr_pull.py into corpus/far/14-cfr-43/ecfr-<date>/. This edition stays the legal anchor; every difference is logged."
     }
   ],
   "references": [
@@ -80,6 +80,11 @@
       "id": "part43-43.12-reserved",
       "description": "§ 43.12 reads [Reserved] in the 1-1-26 edition. Earlier editions carry falsification text there, so any reuse of older Part 43 text must not assume § 43.12 is current.",
       "source": "1-1-26 edition and eCFR (up to date as of 10/23/2026)"
+    },
+    {
+      "id": "part43-appendix-a-amended-after-edition",
+      "description": "eCFR's version history lists Appendix A to Part 43 as substantively amended on 2026-11-23, after this edition's January 1, 2026 revision date. This edition's Appendix A is therefore not current; the amending Federal Register document is not yet identified.",
+      "source": "eCFR versioner API /versions/title-14.json?part=43, read 2026-12-11"
     }
   ],
   "metadata_verification": {

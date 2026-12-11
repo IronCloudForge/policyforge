@@ -11,10 +11,20 @@
     "title": {"type": "string", "description": "Title as published, abbreviated only where noted."},
     "document_class": {
       "description": "Source metadata only. Never used to infer content hierarchy.",
-      "enum": ["cfr_annual_edition_part", "airworthiness_directive_final_rule", "airworthiness_directive_nprm"]
+      "enum": ["cfr_annual_edition_part", "ecfr_point_in_time_part", "airworthiness_directive_final_rule", "airworthiness_directive_nprm"]
     },
     "binding_status": {"enum": ["codified_regulation", "final_rule", "non_binding_proposal"]},
     "pilot_case": {"type": "string"},
+    "authority_note": {"type": "string", "description": "How far the source may be relied on, in the publisher's own terms (eCFR: authoritative but unofficial)."},
+    "ecfr_currency": {
+      "type": "object",
+      "description": "eCFR's own currency dates for the title at pull time, from /titles.json.",
+      "properties": {
+        "up_to_date_as_of": {"type": ["string", "null"], "format": "date"},
+        "latest_amended_on": {"type": ["string", "null"], "format": "date"},
+        "latest_issue_date": {"type": ["string", "null"], "format": "date"}
+      }
+    },
     "identifiers": {
       "type": "object",
       "description": "Identifiers exactly as the source prints them.",
@@ -35,7 +45,8 @@
         "cfr_title": {"type": "integer"},
         "cfr_part": {"type": "integer"},
         "cfr_volume": {"type": "string"},
-        "edition": {"type": "string"}
+        "edition": {"type": "string"},
+        "ecfr_point_in_time_date": {"type": "string", "format": "date"}
       }
     },
     "publication": {
@@ -124,8 +135,11 @@
       "type": "object",
       "required": ["role", "format", "url", "url_verified", "local_path", "sha256", "bytes", "retrieved_at", "status"],
       "properties": {
-        "role": {"const": "root_evidence"},
-        "format": {"const": "pdf"},
+        "role": {
+          "enum": ["root_evidence", "working_source", "version_history", "ancestry", "currency_record"],
+          "description": "root_evidence: the legal-anchor PDF. working_source: eCFR point-in-time XML. The others are metadata pulled with it."
+        },
+        "format": {"enum": ["pdf", "xml", "json"]},
         "url": {"type": "string", "format": "uri"},
         "final_url": {"type": "string", "format": "uri"},
         "url_verified": {"type": "boolean"},
