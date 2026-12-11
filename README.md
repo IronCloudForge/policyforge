@@ -89,3 +89,13 @@ From August to October 2026 PolicyForge used a frozen snapshot of U.S. Departmen
 Treat everything here as a research snapshot. Keep source documents distinct from machine-derived artifacts, preserve snapshot dates when reusing derived data, and never present a PolicyForge interpretation as an FAA determination.
 
 > **Recover the source faithfully. Understand the language empirically. Extract obligations with provenance. Validate the result. Only then reason across documents.**
+
+## License
+
+PolicyForge is free to use, and reuse must credit its author.
+
+* **Code** is licensed under the [Apache License, Version 2.0](LICENSE). Redistributions must keep the copyright notice and the [`NOTICE`](NOTICE) file.
+* **Documentation, schemas, annotations and other non-code content** are licensed under [CC BY 4.0](docs/LICENSE-docs.md).
+* **U.S. Government source documents** (CFR, Federal Register, FAA ADs, and the archived USDA directives) are public domain in the United States and are not covered by either license.
+
+Please credit reuse as: *PolicyForge by Paul Zedeck, https://github.com/IronCloudForge/policyforge*.
