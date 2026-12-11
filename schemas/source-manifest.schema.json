@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/IronCloudForge/policyforge/schemas/source-manifest.schema.json",
+  "title": "PolicyForge source manifest (one per corpus document)",
+  "description": "Provenance record for one source document. Describes where the evidence came from and what it points to. It deliberately says nothing about obligations, applicability or triggers: those wait for Phase 2 evidence. See schemas/README.md for the evidence behind each field.",
+  "type": "object",
+  "required": ["id", "title", "document_class", "binding_status", "identifiers", "publication", "source_artifacts", "references", "known_issues", "metadata_verification", "derived_artifacts", "readiness", "snapshot"],
+  "properties": {
+    "$schema": {"type": "string"},
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$"},
+    "title": {"type": "string", "description": "Title as published, abbreviated only where noted."},
+    "document_class": {
+      "description": "Source metadata only. Never used to infer content hierarchy.",
+      "enum": ["cfr_annual_edition_part", "airworthiness_directive_final_rule", "airworthiness_directive_nprm"]
+    },
+    "binding_status": {"enum": ["codified_regulation", "final_rule", "non_binding_proposal"]},
+    "pilot_case": {"type": "string"},
+    "identifiers": {
+      "type": "object",
+      "description": "Identifiers exactly as the source prints them.",
+      "properties": {
+        "ad_number": {"type": "string", "pattern": "^\\d{2,4}-\\d{2}-\\d{2}( R\\d+)?$"},
+        "amendment": {"type": "string", "pattern": "^39-\\d+$"},
+        "docket": {"type": "string", "pattern": "^FAA-\\d{4}-\\d+$"},
+        "product_identifier": {
+          "type": "object",
+          "description": "The FAA has printed this under three labels in the pilot documents alone (Directorate Identifier, Product Identifier, Project Identifier). Keep the label as printed.",
+          "required": ["label_in_source", "value"],
+          "properties": {
+            "label_in_source": {"enum": ["Directorate Identifier", "Product Identifier", "Project Identifier"]},
+            "value": {"type": "string"}
+          },
+          "additionalProperties": false
+        },
+        "cfr_title": {"type": "integer"},
+        "cfr_part": {"type": "integer"},
+        "cfr_volume": {"type": "string"},
+        "edition": {"type": "string"}
+      }
+    },
+    "publication": {
+      "type": "object",
+      "properties": {
+        "publisher": {"type": "string"},
+        "fr_document_number": {"type": "string", "pattern": "^\\d{4}-\\d{5}$"},
+        "citation": {"type": "string", "description": "Volume FR start page, e.g. 76 FR 27863."},
+        "start_page": {"type": "integer"},
+        "end_page": {"type": "integer"},
+        "publication_date": {"type": "string", "format": "date"},
+        "edition_revised_as_of": {"type": "string", "format": "date"},
+        "printed_pages": {"type": "string"}
+      }
+    },
+    "effective_date": {"type": "string", "format": "date"},
+    "comment_period": {"type": "object"},
+    "source_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source_artifact"}
+    },
+    "cross_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["role", "format", "url", "url_verified"],
+        "properties": {
+          "role": {"const": "cross_check"},
+          "format": {"enum": ["html", "xml", "pdf"]},
+          "url": {"type": "string", "format": "uri"},
+          "url_verified": {"type": "boolean"},
+          "note": {"type": "string"}
+        }
+      }
+    },
+    "references": {
+      "type": "array",
+      "description": "Every document the source points to, with whether its content is in the corpus. This is how the corpus says what it does not contain.",
+      "items": {"$ref": "#/$defs/reference"}
+    },
+    "pilot_focus": {"type": "array", "items": {"type": "string"}},
+    "known_issues": {
+      "type": "array",
+      "description": "Source-integrity conditions known before extraction. Seeds the Phase 0 defect registry.",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "source"],
+        "properties": {"id": {"type": "string"}, "description": {"type": "string"}, "source": {"type": "string"}}
+      }
+    },
+    "status_check": {"type": "object"},
+    "notes": {"type": "array", "items": {"type": "string"}},
+    "metadata_verification": {
+      "type": "object",
+      "required": ["method", "checked_on"],
+      "properties": {"method": {"type": "string"}, "checked_on": {"type": "string", "format": "date"}}
+    },
+    "derived_artifacts": {
+      "type": "array",
+      "description": "Filled by the pipeline (HTML, JSON). Same shape as the Phase 0 source lineage map.",
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "extraction_method", "extraction_version"],
+        "properties": {
+          "path": {"type": "string"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "extraction_method": {"type": "string"},
+          "extraction_version": {"type": "string"},
+          "transformations": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "readiness": {"enum": ["unassessed", "ready", "ready_with_bounded_issues", "blocked"]},
+    "snapshot": {
+      "type": "object",
+      "required": ["checked_on", "monitored"],
+      "properties": {
+        "checked_on": {"type": "string", "format": "date"},
+        "monitored": {"const": false, "description": "Snapshots are never monitored for amendment, correction or supersession."}
+      }
+    }
+  },
+  "$defs": {
+    "source_artifact": {
+      "type": "object",
+      "required": ["role", "format", "url", "url_verified", "local_path", "sha256", "bytes", "retrieved_at", "status"],
+      "properties": {
+        "role": {"const": "root_evidence"},
+        "format": {"const": "pdf"},
+        "url": {"type": "string", "format": "uri"},
+        "final_url": {"type": "string", "format": "uri"},
+        "url_verified": {"type": "boolean"},
+        "local_path": {"type": "string"},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": ["integer", "null"]},
+        "retrieved_at": {"type": ["string", "null"], "format": "date-time"},
+        "http_last_modified": {"type": ["string", "null"]},
+        "status": {"enum": ["pending_fetch", "fetched"]},
+        "note": {"type": "string"}
+      },
+      "if": {"properties": {"status": {"const": "fetched"}}},
+      "then": {"properties": {"sha256": {"type": "string"}, "bytes": {"type": "integer"}, "retrieved_at": {"type": "string"}}}
+    },
+    "reference": {
+      "type": "object",
+      "required": ["relationship", "target", "provenance_state"],
+      "properties": {
+        "relationship": {
+          "description": "How the source relates to the target, named after the wording the source uses.",
+          "enum": ["supersedes", "proposed_superseded_by", "proposes_to_supersede", "requires_in_accordance_with", "cites_as_guidance", "cites_as_context", "credit_for", "credit_condition", "related_mcai", "amoc_procedure", "record_rules", "cross_references"]
+        },
+        "target": {"type": "string", "description": "As cited in the source, including revision and date."},
+        "provenance_state": {
+          "enum": ["in_corpus", "in_corpus_non_binding", "partially_in_corpus", "referenced_not_in_corpus", "outside_corpus_not_ingestible", "not_applicable"],
+          "description": "outside_corpus_not_ingestible marks obligation content the corpus cannot lawfully or practically hold (OEM service bulletins). A record that depends on it is incomplete by construction."
+        },
+        "ibr_approved": {"type": "boolean", "description": "Whether the source says the Director of the Federal Register approved incorporation by reference."},
+        "cited_in": {"type": "string", "description": "Paragraph(s) of the source that cite the target."},
+        "note": {"type": "string"}
+      }
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "$schema": "../../../schemas/source-manifest.schema.json",
+  "id": "ad-2026-04-11",
+  "title": "Airworthiness Directives; Lycoming Engines",
+  "document_class": "airworthiness_directive_final_rule",
+  "binding_status": "final_rule",
+  "pilot_case": "superseding AD with part-number and ship-date applicability, repetitive check at every oil change, terminating action at overhaul, and credit for earlier ADs and bulletins",
+  "identifiers": {
+    "ad_number": "2026-04-11",
+    "amendment": "39-23271",
+    "docket": "FAA-2025-1365",
+    "product_identifier": {
+      "label_in_source": "Project Identifier",
+      "value": "AD-2024-00684-E"
+    }
+  },
+  "publication": {
+    "fr_document_number": "2026-04281",
+    "citation": "91 FR 10506",
+    "start_page": 10506,
+    "end_page": 10508,
+    "publication_date": "2026-03-04"
+  },
+  "effective_date": "2026-04-08",
+  "source_artifacts": [
+    {
+      "role": "root_evidence",
+      "format": "pdf",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-03-04/pdf/2026-04281.pdf",
+      "url_verified": true,
+      "local_path": "source.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "http_last_modified": null,
+      "status": "pending_fetch"
+    }
+  ],
+  "cross_checks": [],
+  "references": [
+    {
+      "relationship": "supersedes",
+      "target": "AD 2024-21-02, Amendment 39-22869 (89 FR 86721, Oct. 31, 2024)",
+      "provenance_state": "referenced_not_in_corpus"
+    },
+    {
+      "relationship": "credit_for",
+      "target": "AD 2017-16-11",
+      "provenance_state": "referenced_not_in_corpus",
+      "cited_in": "(i)(3)"
+    },
+    {
+      "relationship": "credit_for",
+      "target": "AD 2024-21-02",
+      "provenance_state": "referenced_not_in_corpus",
+      "cited_in": "(i)(4)"
+    },
+    {
+      "relationship": "requires_in_accordance_with",
+      "target": "Lycoming MSB 630B, dated June 11, 2025",
+      "provenance_state": "outside_corpus_not_ingestible",
+      "ibr_approved": true,
+      "cited_in": "(g)(2)"
+    },
+    {
+      "relationship": "cites_as_guidance",
+      "target": "Lycoming MSB 480F, dated May 25, 2017",
+      "provenance_state": "outside_corpus_not_ingestible",
+      "ibr_approved": false,
+      "cited_in": "Note 2; (i)(1)"
+    },
+    {
+      "relationship": "credit_for",
+      "target": "Lycoming MSB 630A, dated June 13, 2017",
+      "provenance_state": "outside_corpus_not_ingestible",
+      "ibr_approved": false,
+      "cited_in": "(i)(2)"
+    },
+    {
+      "relationship": "credit_condition",
+      "target": "Lycoming MSB 632B, dated August 4, 2017 (press-out verification)",
+      "provenance_state": "outside_corpus_not_ingestible",
+      "ibr_approved": false,
+      "cited_in": "(i)(3)"
+    },
+    {
+      "relationship": "record_rules",
+      "target": "14 CFR 43.9(a) and 91.417(a)(2)(v)",
+      "provenance_state": "partially_in_corpus",
+      "cited_in": "(g)(1)"
+    },
+    {
+      "relationship": "amoc_procedure",
+      "target": "14 CFR 39.19",
+      "provenance_state": "referenced_not_in_corpus",
+      "cited_in": "(j)"
+    }
+  ],
+  "known_issues": [],
+  "notes": [
+    "The ibr_approved values for MSB 480F, 630A and 632B are recorded as false because only MSB 630B was reported as incorporated by reference; confirm against the PDF's Material Incorporated by Reference paragraph in Phase 0."
+  ],
+  "metadata_verification": {
+    "method": "federalregister.gov API v1 document record, read through a web-fetch tool, plus the document's own front matter",
+    "checked_on": "2026-12-11"
+  },
+  "derived_artifacts": [],
+  "readiness": "unassessed",
+  "snapshot": {
+    "checked_on": "2026-12-11",
+    "monitored": false
+  }
+}

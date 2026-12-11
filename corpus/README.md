@@ -1,0 +1,48 @@
+# Corpus: 14 CFR Part 43 and five FAA Airworthiness Directives (pilot)
+
+Every document here is a U.S. Government work and a **point-in-time research snapshot**. Nothing in this folder is monitored for amendment, correction, supersession or rescission, and none of it is an official copy. For compliance, use the Federal Register and the annual CFR on govinfo.gov.
+
+## Layout
+
+```text
+corpus/
+  far/14-cfr-43/cfr-2026/          14 CFR Part 43, annual edition revised as of January 1, 2026
+  ad/<AD number>/                  one folder per AD (final rule as published in the Federal Register)
+  context/nprm/<docket>/           proposed rules: context only, never a source of obligations
+```
+
+Each folder holds a `manifest.json` (validated by [`schemas/source-manifest.schema.json`](../schemas/source-manifest.schema.json)) and, once fetched, `source.pdf`, the root evidence. Derived HTML and JSON will sit beside it and be listed in the manifest's `derived_artifacts`.
+
+The unit is the **published document**, not the AD. An AD and its Federal Register document are one-to-one in this pilot, but Federal Register pages are shared between documents, so a per-document PDF can carry the tail of the previous rule and the head of the next. Segmenting is a recorded provenance step (see each manifest's `known_issues`).
+
+## Pilot documents
+
+| Folder | Document | Citation | Effective | Case |
+| --- | --- | --- | --- | --- |
+| `far/14-cfr-43/cfr-2026` | 14 CFR Part 43 (1-1-26 edition) | 14 CFR part 43 | as of 2026-01-01 | Record-entry and return-to-service rules |
+| `ad/2011-10-15` | AD 2011-10-15, Airbus A318/A319/A320/A321 | 76 FR 27863 | 2011-05-31 | One-time, MSN list with gaps, installation prohibition |
+| `ad/2025-02-11` | AD 2025-02-11, FS 2001/2002/2003 and Piper tube-and-fabric | 90 FR 9507 | 2025-03-20 | One-time, compliance time chosen by category table |
+| `ad/2011-10-09` | AD 2011-10-09, Cessna 150 through 337 | 76 FR 27865 | 2011-06-17 | Recurring, supersedes AD 87-20-03 R2, AMOC carry-over |
+| `ad/2020-26-16` | AD 2020-26-16, Piper PA-28/PA-32 | 86 FR 3769 | 2021-02-16 | Formula-driven interim AD, image-only table and formula |
+| `ad/2026-04-11` | AD 2026-04-11, Lycoming engines | 91 FR 10506 | 2026-04-08 | Supersedes AD 2024-21-02, repetitive check, terminating action |
+| `context/nprm/FAA-2024-2142` | NPRM to supersede AD 2020-26-16 | 89 FR 77457 | not a rule | Live supersession test |
+
+## Root evidence and its status
+
+Root evidence is the govinfo PDF: the annual CFR part PDF for Part 43, and the Federal Register final-rule PDF for each AD. HTML and XML renditions (govinfo, federalregister.gov, eCFR) are cross-checks only.
+
+**As of 2026-12-11 the PDFs are not yet committed.** Identifiers, citations, page ranges, effective dates and PDF URLs were checked against the federalregister.gov API and the documents themselves, but the environment that built this scaffold could not download from govinfo.gov, so every `sha256`, `bytes` and `retrieved_at` is still `null` with `status: pending_fetch`. Run:
+
+```sh
+python3 pipeline/fetch/fetch_sources.py           # downloads, hashes, updates manifests
+python3 pipeline/fetch/fetch_sources.py --verify  # re-hashes committed PDFs
+```
+
+The PDFs are committed to the repository once fetched. They are public domain, small (a few hundred KB each), and the method treats the exact PDF bytes as evidence, so a URL alone is not enough.
+
+## What the corpus deliberately does not contain
+
+Each manifest's `references` lists every document the source points to and whether its content is here. Two states matter most:
+
+* `outside_corpus_not_ingestible`: manufacturer service bulletins. ADs 2011-10-15, 2020-26-16 and 2026-04-11 require work "in accordance with" a bulletin that the Federal Register incorporated by reference. The corpus can say that the obligation exists and which bulletin revision governs it, but not what the procedure is. Any record built on these ADs is incomplete by construction and must say so.
+* `referenced_not_in_corpus`: public documents not yet added, such as 14 CFR part 39 (every AD's AMOC paragraph invokes § 39.19), § 91.417, the superseded ADs, and 14 CFR part 3 subpart D (where falsification moved when § 43.12 was reserved in November 2025).

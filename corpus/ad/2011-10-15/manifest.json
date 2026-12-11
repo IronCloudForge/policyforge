@@ -1,0 +1,91 @@
+{
+  "$schema": "../../../schemas/source-manifest.schema.json",
+  "id": "ad-2011-10-15",
+  "title": "Airworthiness Directives; Airbus Model A318, A319, A320 and A321 Airplanes (listed models)",
+  "document_class": "airworthiness_directive_final_rule",
+  "binding_status": "final_rule",
+  "pilot_case": "simple one-time action with an installation prohibition and a serial-number list with gaps",
+  "identifiers": {
+    "ad_number": "2011-10-15",
+    "amendment": "39-16696",
+    "docket": "FAA-2011-0390",
+    "product_identifier": {
+      "label_in_source": "Directorate Identifier",
+      "value": "2011-NM-064-AD"
+    }
+  },
+  "publication": {
+    "fr_document_number": "2011-11331",
+    "citation": "76 FR 27863",
+    "start_page": 27863,
+    "end_page": 27865,
+    "publication_date": "2011-05-13"
+  },
+  "effective_date": "2011-05-31",
+  "source_artifacts": [
+    {
+      "role": "root_evidence",
+      "format": "pdf",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2011-05-13/pdf/2011-11331.pdf",
+      "url_verified": true,
+      "local_path": "source.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "http_last_modified": null,
+      "status": "pending_fetch"
+    }
+  ],
+  "cross_checks": [
+    {
+      "role": "cross_check",
+      "format": "html",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2011-05-13/html/2011-11331.htm",
+      "url_verified": true
+    }
+  ],
+  "references": [
+    {
+      "relationship": "supersedes",
+      "target": "none (paragraph (b): None)",
+      "provenance_state": "not_applicable"
+    },
+    {
+      "relationship": "requires_in_accordance_with",
+      "target": "Airbus Service Bulletin A320-92A1072, dated March 13, 2009, excluding Appendix 01",
+      "provenance_state": "outside_corpus_not_ingestible",
+      "ibr_approved": true,
+      "cited_in": "(g), (k)",
+      "note": "The preamble discusses the bulletin including Appendix 01; paragraph (k) excludes it. Record the exclusion exactly."
+    },
+    {
+      "relationship": "related_mcai",
+      "target": "EASA AD 2011-0054, dated March 24, 2011",
+      "provenance_state": "referenced_not_in_corpus",
+      "cited_in": "(j)"
+    },
+    {
+      "relationship": "amoc_procedure",
+      "target": "14 CFR 39.19",
+      "provenance_state": "referenced_not_in_corpus",
+      "cited_in": "(i)(1)"
+    }
+  ],
+  "known_issues": [
+    {
+      "id": "fr-page-shared-27865",
+      "description": "Page 27865 carries the end of this AD and the start of AD 2011-10-09 (FR Doc 2011-10988). Each govinfo per-document PDF includes the whole shared page, so segmenting the AD out of its PDF is itself a provenance step.",
+      "source": "federalregister.gov page ranges"
+    }
+  ],
+  "metadata_verification": {
+    "method": "federalregister.gov API v1 document record, read through a web-fetch tool, plus the document's own front matter",
+    "checked_on": "2026-12-11"
+  },
+  "derived_artifacts": [],
+  "readiness": "unassessed",
+  "snapshot": {
+    "checked_on": "2026-12-11",
+    "monitored": false
+  }
+}

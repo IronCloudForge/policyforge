@@ -1,0 +1,92 @@
+{
+  "$schema": "../../../schemas/source-manifest.schema.json",
+  "id": "ad-2011-10-09",
+  "title": "Airworthiness Directives; Cessna Aircraft Company Models 150, 152, 170, 172, 175, 177, 180, 182, 185, 188, 190, 195, 206, 207, 210, T303, 336, and 337 Airplanes",
+  "document_class": "airworthiness_directive_final_rule",
+  "binding_status": "final_rule",
+  "pilot_case": "recurring inspection (100 hours TIS or 12 months, whichever occurs first) with initial time keyed to the superseded AD; AMOC carry-over; measurement figures",
+  "identifiers": {
+    "ad_number": "2011-10-09",
+    "amendment": "39-16690",
+    "docket": "FAA-2010-1101",
+    "product_identifier": {
+      "label_in_source": "Directorate Identifier",
+      "value": "2009-CE-013-AD"
+    }
+  },
+  "publication": {
+    "fr_document_number": "2011-10988",
+    "citation": "76 FR 27865",
+    "start_page": 27865,
+    "end_page": 27872,
+    "publication_date": "2011-05-13"
+  },
+  "effective_date": "2011-06-17",
+  "source_artifacts": [
+    {
+      "role": "root_evidence",
+      "format": "pdf",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2011-05-13/pdf/2011-10988.pdf",
+      "url_verified": true,
+      "local_path": "source.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "http_last_modified": null,
+      "status": "pending_fetch"
+    }
+  ],
+  "cross_checks": [
+    {
+      "role": "cross_check",
+      "format": "html",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2011-05-13/html/2011-10988.htm",
+      "url_verified": true
+    }
+  ],
+  "references": [
+    {
+      "relationship": "supersedes",
+      "target": "AD 87-20-03 R2 (Amendment 39-6669)",
+      "provenance_state": "referenced_not_in_corpus",
+      "cited_in": "(b), (g), (i)",
+      "note": "Initial compliance time counts from the last inspection done under the superseded AD; AMOCs approved for it are approved for this AD."
+    },
+    {
+      "relationship": "cites_as_context",
+      "target": "SAIB CE-09-10 and SAFO 10016",
+      "provenance_state": "referenced_not_in_corpus",
+      "cited_in": "preamble only"
+    }
+  ],
+  "known_issues": [
+    {
+      "id": "fr-page-shared-27865",
+      "description": "Page 27865 carries the end of AD 2011-10-15 (FR Doc 2011-11331) and the start of this AD.",
+      "source": "federalregister.gov page ranges"
+    },
+    {
+      "id": "fr-page-shared-27872",
+      "description": "Page 27872 carries the end of this AD and the start of AD 2011-10-16 (Piaggio P-180), which is not in the pilot.",
+      "source": "federalregister.gov page ranges and document text"
+    },
+    {
+      "id": "measurement-figures-image-only",
+      "description": "Figures 1 to 5 (pin hole diameter, tang thickness and length, crack criteria) are images; their thresholds are partly stated in text and partly only in the figures.",
+      "source": "govinfo HTML rendition"
+    }
+  ],
+  "notes": [
+    "No manufacturer service bulletin is required or incorporated by reference. The earlier pilot plan said otherwise; it has been corrected."
+  ],
+  "metadata_verification": {
+    "method": "federalregister.gov API v1 document record, read through a web-fetch tool, plus the document's own front matter",
+    "checked_on": "2026-12-11"
+  },
+  "derived_artifacts": [],
+  "readiness": "unassessed",
+  "snapshot": {
+    "checked_on": "2026-12-11",
+    "monitored": false
+  }
+}

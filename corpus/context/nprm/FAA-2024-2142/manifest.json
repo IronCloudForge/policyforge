@@ -1,0 +1,72 @@
+{
+  "$schema": "../../../../schemas/source-manifest.schema.json",
+  "id": "nprm-faa-2024-2142",
+  "title": "Airworthiness Directives; Piper Aircraft, Inc. Airplanes (proposed rule)",
+  "document_class": "airworthiness_directive_nprm",
+  "binding_status": "non_binding_proposal",
+  "pilot_case": "live supersession test for AD 2020-26-16; context only, never a source of obligations",
+  "identifiers": {
+    "docket": "FAA-2024-2142",
+    "product_identifier": {
+      "label_in_source": "Project Identifier",
+      "value": "AD-2024-00033-A"
+    }
+  },
+  "publication": {
+    "fr_document_number": "2024-21652",
+    "citation": "89 FR 77457",
+    "start_page": 77457,
+    "end_page": 77467,
+    "publication_date": "2024-09-23"
+  },
+  "comment_period": {
+    "original_close": "2024-11-07",
+    "extended_close": "2024-12-09",
+    "extension": "FR Doc 2024-25883, 89 FR 88173 (Nov. 7, 2024)"
+  },
+  "source_artifacts": [
+    {
+      "role": "root_evidence",
+      "format": "pdf",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-23/pdf/2024-21652.pdf",
+      "url_verified": true,
+      "local_path": "source.pdf",
+      "sha256": null,
+      "bytes": null,
+      "retrieved_at": null,
+      "http_last_modified": null,
+      "status": "pending_fetch"
+    }
+  ],
+  "cross_checks": [
+    {
+      "role": "cross_check",
+      "format": "html",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-23/html/2024-21652.htm",
+      "url_verified": true
+    }
+  ],
+  "references": [
+    {
+      "relationship": "proposes_to_supersede",
+      "target": "AD 2020-26-16",
+      "provenance_state": "in_corpus"
+    }
+  ],
+  "status_check": {
+    "final_rule_found": false,
+    "checked_on": "2026-12-11",
+    "method": "web search for a final rule in docket FAA-2024-2142"
+  },
+  "known_issues": [],
+  "metadata_verification": {
+    "method": "federalregister.gov API v1 document record, read through a web-fetch tool, plus the document's own front matter",
+    "checked_on": "2026-12-11"
+  },
+  "derived_artifacts": [],
+  "readiness": "unassessed",
+  "snapshot": {
+    "checked_on": "2026-12-11",
+    "monitored": false
+  }
+}
