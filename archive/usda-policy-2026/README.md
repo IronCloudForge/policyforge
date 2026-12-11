@@ -25,6 +25,7 @@ This directory preserves that work exactly as it stood when the project pivoted 
 | `policy-as-code/` | Deprecation notice for the removed Rego/OSCAL artifacts |
 | `docs/` | Project-state context, the PDF re-ingestion diagnostic, and superseded reference files (`_old/`) |
 | `adversarial-review-2026-08-23.md` | The adversarial assessment of the original thesis |
+| `knowledge/` | Three design and findings documents converted from GitHub issues #1, #3 and #5: the solution architecture, the SSTI schema v1.1, and the failure mode catalog |
 
 ## What this corpus taught the project
 
