@@ -29,11 +29,12 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2026-03-04/pdf/2026-04281.pdf",
       "url_verified": true,
       "local_path": "source.pdf",
-      "sha256": null,
-      "bytes": null,
-      "retrieved_at": null,
-      "http_last_modified": null,
-      "status": "pending_fetch"
+      "sha256": "754c383391a3215098162fcf084c5c91f4e6f18d47faf43f1e34427591e03a82",
+      "bytes": 242792,
+      "retrieved_at": "2026-12-11T23:19:57Z",
+      "http_last_modified": "Wed, 04 Mar 2026 17:06:19 GMT",
+      "status": "fetched",
+      "final_url": "https://www.govinfo.gov/content/pkg/FR-2026-03-04/pdf/2026-04281.pdf"
     }
   ],
   "cross_checks": [],
@@ -96,7 +97,18 @@
       "cited_in": "(j)"
     }
   ],
-  "known_issues": [],
+  "known_issues": [
+    {
+      "id": "fr-page-shared-10506",
+      "description": "Page 10506 (PDF page 1) opens with the end of FR Doc 2026-04277, which is not in the pilot.",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
+    },
+    {
+      "id": "fr-page-shared-10508",
+      "description": "Page 10508 (PDF page 3) carries the end of this AD and the start of the next FAA document (Docket FAA-2025-5037), which is not in the pilot.",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
+    }
+  ],
   "notes": [
     "The ibr_approved values for MSB 480F, 630A and 632B are recorded as false because only MSB 630B was reported as incorporated by reference; confirm against the PDF's Material Incorporated by Reference paragraph in Phase 0."
   ],

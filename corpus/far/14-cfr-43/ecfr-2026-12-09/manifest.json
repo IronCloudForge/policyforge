@@ -1,0 +1,115 @@
+{
+  "$schema": "../../../../schemas/source-manifest.schema.json",
+  "id": "14cfr-part43-ecfr-2026-12-09",
+  "title": "14 CFR Part 43, eCFR point-in-time snapshot as of 2026-12-09",
+  "document_class": "ecfr_point_in_time_part",
+  "binding_status": "codified_regulation",
+  "authority_note": "eCFR is an authoritative but unofficial editorial compilation. The annual CFR edition on govinfo is the legal anchor; differences are logged in Phase 0.",
+  "identifiers": {
+    "cfr_title": 14,
+    "cfr_part": 43,
+    "ecfr_point_in_time_date": "2026-12-09"
+  },
+  "publication": {
+    "publisher": "Office of the Federal Register (eCFR)"
+  },
+  "ecfr_currency": {
+    "up_to_date_as_of": "2026-12-09",
+    "latest_amended_on": "2026-11-23",
+    "latest_issue_date": "2026-11-23"
+  },
+  "source_artifacts": [
+    {
+      "role": "working_source",
+      "format": "xml",
+      "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-09/title-14.xml?part=43",
+      "final_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-09/title-14.xml?part=43",
+      "url_verified": true,
+      "local_path": "part-43.xml",
+      "sha256": "d05a65ea583b43729ee9d7a697e79165cd3329c3aaf0decc0819cf8c3e82c0c6",
+      "bytes": 84922,
+      "retrieved_at": "2026-12-11T23:22:05Z",
+      "http_last_modified": null,
+      "status": "fetched"
+    },
+    {
+      "role": "version_history",
+      "format": "json",
+      "url": "https://www.ecfr.gov/api/versioner/v1/versions/title-14.json?issue_date[lte]=2026-12-09&part=43",
+      "final_url": "https://www.ecfr.gov/api/versioner/v1/versions/title-14.json?issue_date[lte]=2026-12-09&part=43",
+      "url_verified": true,
+      "local_path": "versions.json",
+      "sha256": "49ee380398f60c7c98f600a4188ebb79793f85a5e6aebfa6a17ca54b9a867b2a",
+      "bytes": 15043,
+      "retrieved_at": "2026-12-11T23:22:05Z",
+      "http_last_modified": null,
+      "status": "fetched"
+    },
+    {
+      "role": "ancestry",
+      "format": "json",
+      "url": "https://www.ecfr.gov/api/versioner/v1/ancestry/2026-12-09/title-14.json?part=43",
+      "final_url": "https://www.ecfr.gov/api/versioner/v1/ancestry/2026-12-09/title-14.json?part=43",
+      "url_verified": true,
+      "local_path": "ancestry.json",
+      "sha256": "8d4c8608e3b02619c5d3af47669093e2012c9fe3e62fe7c34965a4d445306b10",
+      "bytes": 997,
+      "retrieved_at": "2026-12-11T23:22:05Z",
+      "http_last_modified": null,
+      "status": "fetched"
+    },
+    {
+      "role": "currency_record",
+      "format": "json",
+      "url": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+      "final_url": "https://www.ecfr.gov/api/versioner/v1/titles.json",
+      "url_verified": true,
+      "local_path": "titles.json",
+      "sha256": "617f51b55bb541951eecba90511f3b5d7efad8f7a3baf579cb1d779f1c7487e4",
+      "bytes": 8033,
+      "retrieved_at": "2026-12-11T23:22:05Z",
+      "http_last_modified": null,
+      "status": "fetched"
+    }
+  ],
+  "cross_checks": [
+    {
+      "role": "cross_check",
+      "format": "pdf",
+      "url": "https://www.govinfo.gov/link/cfr/14/43?link-type=pdf&year=2026",
+      "url_verified": true,
+      "note": "Legal anchor: the annual CFR edition revised as of January 1, 2026, in corpus/far/14-cfr-43/cfr-2026/. This snapshot is the working source; differences are logged."
+    }
+  ],
+  "references": [],
+  "known_issues": [
+    {
+      "id": "appendix-a-differs-from-annual-edition",
+      "description": "Appendix A to Part 43 was amended on 2026-11-23 by Amdt. No. 43-65 (FR Doc 2026-23786, 91 FR 75441-75449, a technical amendment), so it differs from the 1-1-26 annual edition. The difference has not been diffed yet.",
+      "source": "this snapshot's versions.json and Appendix A source note; federalregister.gov API document record, read 2026-12-11"
+    },
+    {
+      "id": "section-43.12-reserved",
+      "description": "Section 43.12 reads [Reserved] here, as in the 1-1-26 edition.",
+      "source": "part-43.xml in this snapshot"
+    },
+    {
+      "id": "hierarchy-metadata-placeholder",
+      "description": "The root DIV5 element carries a hierarchy_metadata attribute whose path holds the literal placeholder _SUBSTITUTE_DATE_ rather than the snapshot date. The pinned date lives in this manifest, not in the XML.",
+      "source": "part-43.xml in this snapshot"
+    }
+  ],
+  "metadata_verification": {
+    "method": "eCFR versioner API v1",
+    "checked_on": "2026-12-11"
+  },
+  "derived_artifacts": [],
+  "readiness": "unassessed",
+  "snapshot": {
+    "checked_on": "2026-12-11",
+    "monitored": false
+  },
+  "notes": [
+    "First live pull, 2026-12-11. The XML holds sections 43.1 to 43.17 (43.12 reserved) and Appendices A to F; versions.json lists 53 entries, the latest dated 2026-11-23."
+  ]
+}

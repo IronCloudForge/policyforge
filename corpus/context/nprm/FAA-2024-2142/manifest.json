@@ -31,11 +31,12 @@
       "url": "https://www.govinfo.gov/content/pkg/FR-2024-09-23/pdf/2024-21652.pdf",
       "url_verified": true,
       "local_path": "source.pdf",
-      "sha256": null,
-      "bytes": null,
-      "retrieved_at": null,
-      "http_last_modified": null,
-      "status": "pending_fetch"
+      "sha256": "0c594ce31ae1350cb88ecf78baf1920f879f6494acec58a8e94f9596d28afd62",
+      "bytes": 708579,
+      "retrieved_at": "2026-12-11T23:19:58Z",
+      "http_last_modified": "Tue, 23 Sep 2025 00:23:33 GMT",
+      "status": "fetched",
+      "final_url": "https://www.govinfo.gov/content/pkg/FR-2024-09-23/pdf/2024-21652.pdf"
     }
   ],
   "cross_checks": [
@@ -58,7 +59,13 @@
     "checked_on": "2026-12-11",
     "method": "web search for a final rule in docket FAA-2024-2142"
   },
-  "known_issues": [],
+  "known_issues": [
+    {
+      "id": "fr-page-shared-77467",
+      "description": "Page 77467 (PDF page 11) carries the end of this NPRM and parts of other documents (FDA-2024-C-4339 and FR Docs 2024-21684, 2024-19617 and 2024-21639).",
+      "source": "pdftotext page-by-page scan of the fetched source.pdf, 2026-12-11"
+    }
+  ],
   "metadata_verification": {
     "method": "federalregister.gov API v1 document record, read through a web-fetch tool, plus the document's own front matter",
     "checked_on": "2026-12-11"

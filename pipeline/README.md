@@ -41,4 +41,7 @@ It writes `corpus/far/14-cfr-43/ecfr-<date>/` with the part's full XML (`/full/{
 * **Always pinned.** The date defaults to the title's `up_to_date_as_of`, never "today", and a date after it is refused, because eCFR only claims to be current to that date.
 * **Never overwritten.** An existing snapshot folder is left alone unless `--force` is given. A new date is a new folder, so pulls accumulate as a history.
 * **Unofficial.** eCFR calls itself authoritative but unofficial. It is the working source for FAR text; the annual CFR edition in `corpus/far/14-cfr-43/cfr-2026/` stays the legal anchor, and Phase 0 logs every difference between them.
+* **Compressed transfer.** The `/full` endpoint answers 406 unless the request allows compression, so every request sends `Accept-Encoding: gzip`. The body is decompressed before it is hashed and saved.
+* **No partial folders.** All responses are fetched before anything is written, so a failed request leaves nothing behind.
+* **Endpoints confirmed live.** `/titles.json`, `/full`, `/versions` and `/ancestry` were all confirmed against the live API on 2026-12-11 (first pull: `corpus/far/14-cfr-43/ecfr-2026-12-09/`).
 * **Bytes may not repeat.** Two pulls of the same date are not guaranteed to be byte-identical, so the hash identifies a pull, not the regulation.

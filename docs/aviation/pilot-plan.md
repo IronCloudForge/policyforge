@@ -1,6 +1,6 @@
 # Pilot plan: 14 CFR Part 43 + five FAA Airworthiness Directives
 
-**Status:** Scaffolded, 2026-12-11. The corpus layout, per-document manifests, a provenance schema and a fetch script are in place ([`corpus/`](../../corpus/README.md), [`schemas/`](../../schemas/README.md), [`pipeline/`](../../pipeline/README.md)). Source PDFs are not yet committed, and nothing has been extracted.
+**Status:** Scaffolded, 2026-12-11. The corpus layout, per-document manifests, a provenance schema and a fetch script are in place ([`corpus/`](../../corpus/README.md), [`schemas/`](../../schemas/README.md), [`pipeline/`](../../pipeline/README.md)). All seven source PDFs and the first eCFR pull of Part 43 (as of 2026-12-09) were fetched and hashed on 2026-12-11. Nothing has been extracted yet.
 
 The pilot exists to measure how these documents fail under the PolicyForge method, not to produce usable compliance data.
 
@@ -9,7 +9,7 @@ The pilot exists to measure how these documents fail under the PolicyForge metho
 
 eCFR states it is "authoritative but unofficial" and "not an official legal edition of the CFR" (Part 43 page, up to date as of 10/22/2026). The official edition is the annual CFR on govinfo, which can lag recent amendments. Recommendation: govinfo annual CFR PDF as root evidence (fits PDF-native), with an eCFR point-in-time XML snapshot as a structural cross-check and currency signal, and every difference between them logged. For ADs, the Federal Register final-rule PDF on govinfo is root evidence; FR XML is a cross-check.
 
-Decision (2026-12-11): the eCFR is the working source for FAR text, pulled through the versioner API and pinned to an explicit point-in-time date with a hash per pull (`pipeline/fetch/ecfr_pull.py`). The 1-1-26 annual edition on govinfo stays the legal anchor. The gap between them is real and immediate: eCFR's version history lists Appendix A to Part 43, one of the pilot's focus areas, as amended on 2026-11-23.
+Decision (2026-12-11): the eCFR is the working source for FAR text, pulled through the versioner API and pinned to an explicit point-in-time date with a hash per pull (`pipeline/fetch/ecfr_pull.py`). The 1-1-26 annual edition on govinfo stays the legal anchor. The gap between them is real and immediate: Appendix A to Part 43, one of the pilot's focus areas, was amended on 2026-11-23 by Amdt. No. 43-65 (FR Doc 2026-23786, Miscellaneous Technical Amendments, 91 FR 75441), so the working source and the legal anchor already differ there.
 
 This changes the pipeline for Part 43 only. eCFR XML is born-digital structure, so Part 43 enters as XML rather than through VLM extraction from PDF, and the annual PDF becomes the Phase 0 test of whether the PDF path recovers the same structure. ADs stay PDF-native.
 

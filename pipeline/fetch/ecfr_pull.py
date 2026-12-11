@@ -22,6 +22,7 @@ cross-checked in Phase 0. Standard library only; no API key is needed.
 """
 import argparse
 import datetime
+import gzip
 import hashlib
 import json
 import pathlib
@@ -41,13 +42,24 @@ def now_utc():
 
 
 def get(url):
-    """Return (body bytes, final URL, Last-Modified). Kept separate so tests can stub it."""
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    """Return (body bytes, final URL, Last-Modified). Kept separate so tests can stub it.
+
+    The /full endpoint answers 406 unless the request allows compression, so every
+    request sends Accept-Encoding: gzip. The body is decompressed before it is
+    hashed or saved, so the recorded SHA-256 is of the XML or JSON itself.
+    """
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
     with urllib.request.urlopen(req, timeout=180) as resp:
         final = resp.geturl()
         if urllib.parse.urlsplit(final).hostname != "www.ecfr.gov":
             raise ValueError(f"redirected off www.ecfr.gov: {final}")
-        return resp.read(), final, resp.headers.get("Last-Modified")
+        body = resp.read()
+        encoding = (resp.headers.get("Content-Encoding") or "identity").strip().lower()
+        if encoding == "gzip":
+            body = gzip.decompress(body)
+        elif encoding != "identity":
+            raise ValueError(f"unexpected Content-Encoding {encoding!r} from {final}")
+        return body, final, resp.headers.get("Last-Modified")
 
 
 def url(path, **query):
@@ -106,18 +118,21 @@ def main(argv=None):
     if out.exists() and not args.force:
         print(f"refused: {out.relative_to(REPO)} exists; pass --force to replace it", file=sys.stderr)
         return 2
-    out.mkdir(parents=True, exist_ok=True)
 
-    arts = []
+    # Fetch everything before writing anything, so a failed request leaves no partial folder.
+    arts, bodies = [], []
     for role, fmt, u, name in reqs:
         body, final, lm = get(u)
         if fmt == "xml" and not body.lstrip().startswith(b"<"):
             raise ValueError(f"{name}: response is not XML")
         if fmt == "json":
             json.loads(body)  # refuse to record a non-JSON body
-        (out / name).write_bytes(body)
+        bodies.append((name, body))
         arts.append(artifact(role, fmt, u, name, body, final, lm, now_utc()))
         print(f"FETCHED  {name:<14} {arts[-1]['sha256'][:12]} {len(body)} bytes")
+    out.mkdir(parents=True, exist_ok=True)
+    for name, body in bodies:
+        (out / name).write_bytes(body)
     (out / "titles.json").write_bytes(t_body)
     arts.append(artifact("currency_record", "json", t_url, "titles.json", t_body, t_final, t_lm, t_time))
 
